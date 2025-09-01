@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StarTiers - Minecraft PvP Leaderboards</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    :root {
+      --background: hsl(220, 20%, 6%);
+      --foreground: hsl(220, 20%, 98%);
+      --card: hsl(220, 20%, 10%);
+      --card-foreground: hsl(220, 20%, 95%);
+      --primary: hsl(217, 91%, 60%);
+      --primary-foreground: hsl(220, 20%, 98%);
+      --secondary: hsl(220, 20%, 14%);
+      --muted: hsl(220, 20%, 16%);
+      --muted-foreground: hsl(220, 20%, 65%);
+      --border: hsl(220, 20%, 18%);
+      --radius: 8px;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: var(--background);
+      color: var(--foreground);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+    .header { background-color: var(--card); border-bottom: 1px solid var(--border); padding: 1rem 0; }
+
+    .header-content { display: flex; justify-content: space-between; align-items: center; }
+
+    .logo { display: flex; align-items: center; gap: 1rem; }
+
+    .logo-icon { width: 32px; height: 32px; color: var(--primary); }
+
+    .logo h1 { font-size: 1.25rem; font-weight: 700; color: var(--primary); }
+
+    .admin-btn { background-color: var(--primary); color: var(--primary-foreground); border: none; padding: 0.5rem 1rem; border-radius: var(--radius); cursor: pointer; }
+
+    .admin-btn:hover { background-color: hsl(217, 91%, 55%); }
+
+    .panel { display: flex; gap: 2rem; margin-top: 2rem; }
+
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem; flex: 1; }
+
+    h2 { margin-bottom: 1rem; font-size: 1.25rem; font-weight: 600; }
+
+    label { display: block; margin-top: 1rem; margin-bottom: 0.5rem; font-size: 0.9rem; }
+
+    input, select { width: 100%; padding: 0.5rem; border-radius: var(--radius); border: 1px solid var(--border); background: var(--muted); color: var(--foreground); }
+
+    button.add { margin-top: 1rem; background: var(--primary); border: none; color: white; padding: 0.75rem; border-radius: var(--radius); cursor: pointer; width: 100%; }
+
+    button.add:hover { background: hsl(217, 91%, 55%); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect width="14" height="20" x="5" y="2" rx="2" ry="2"/>
+            <path d="M15 14l-4-4 4-4"/>
+          </svg>
+          <h1>StarTiers</h1>
+        </div>
+        <button class="admin-btn">Admin Login</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="panel">
+      <!-- Add Player -->
+      <div class="card">
+        <h2>Add New Player</h2>
+        <label>Username</label>
+        <input type="text" placeholder="PlayerName">
+        <label>Points</label>
+        <input type="number" value="100">
+        <label>Region</label>
+        <select>
+          <option>NA</option>
+          <option>EU</option>
+          <option>ASIA</option>
+        </select>
+        <label>Title</label>
+        <select>
+          <option>Combat Ace</option>
+          <option>Combat Master</option>
+          <option>Grandmaster</option>
+        </select>
+        <button class="add">Add Player</button>
+      </div>
+
+      <!-- Game Mode Tiers -->
+      <div class="card">
+        <h2>Game Mode Tiers</h2>
+        <div id="tiers"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const modes = ["Overall","LTMs","Vanilla","UHC","Pot","NethOP","SMP","Sword","Axe","Mace"];
+    const tiers = ["Unranked","HT1","HT2","HT3","HT4","HT5","LT1","LT2","LT3","LT4","LT5"];
+    const container = document.getElementById("tiers");
+
+    modes.forEach(mode => {
+      const label = document.createElement("label");
+      label.textContent = mode;
+      const select = document.createElement("select");
+      tiers.forEach(tier => {
+        const option = document.createElement("option");
+        option.value = tier;
+        option.textContent = tier;
+        select.appendChild(option);
+      });
+      container.appendChild(label);
+      container.appendChild(select);
+    });
+  </script>
+</body>
+</html>
